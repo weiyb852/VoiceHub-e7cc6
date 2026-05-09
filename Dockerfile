@@ -1,5 +1,5 @@
 # 第一阶段：构建阶段
-FROM node:25-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 
 # 配置淘宝npm镜像源（加速npm依赖安装）
@@ -18,7 +18,7 @@ COPY . .
 RUN npm run build
 
 # 第二阶段：运行阶段
-FROM node:25-alpine
+FROM node:26-alpine
 
 # 配置淘宝npm镜像源（加速npm依赖安装）
 # RUN npm config set registry https://registry.npmmirror.com/
